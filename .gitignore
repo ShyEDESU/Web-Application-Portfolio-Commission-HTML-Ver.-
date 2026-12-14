@@ -1,0 +1,9 @@
+# Local environment & logs
+*.local
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

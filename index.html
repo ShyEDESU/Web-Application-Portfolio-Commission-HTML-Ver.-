@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CJ-Kun</title>
+    <meta
+      name="description"
+      content="Portfolio of CJ, a Multimedia Artist specializing in motion graphics, VFX, 3D animation, edits, and digital artwork using Adobe After Effects, Photoshop, Premiere, and Blender."
+    />
+    <meta name="theme-color" content="#08090c" />
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CJ Studio" />
+    <meta property="og:title" content="CJ-Kun — Multimedia Artist Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio of CJ, a Multimedia Artist specializing in motion graphics, VFX, 3D animation, edits, and digital artwork using Adobe After Effects, Photoshop, Premiere, and Blender."
+    />
+    <meta property="og:image" content="assets/images/og-logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="CJ Studio character logo" />
+
+    <!-- Twitter / X Link Preview -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CJ-Kun — Multimedia Artist Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of CJ, a Multimedia Artist specializing in motion graphics, VFX, 3D animation, edits, and digital artwork using Adobe After Effects, Photoshop, Premiere, and Blender."
+    />
+    <meta name="twitter:image" content="assets/images/og-logo.png" />
+
+    <link rel="icon" type="image/png" href="assets/images/CJLogo.png" />
+    <link rel="apple-touch-icon" href="assets/images/CJLogo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Sticky Top Navigation -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand-mark" aria-label="CJ Studio home">
+            <span class="brand-badge">
+              <img
+                src="assets/images/CJLogo.png"
+                alt="CJ Studio emblem"
+                class="brand-logo-img"
+              />
+            </span>
+            <span class="brand-text">
+              CJ Studio <span class="brand-sub">/ MULTIMEDIA</span>
+            </span>
+          </a>
+
+          <nav class="header-nav" aria-label="Primary">
+            <a href="#work" class="nav-link">Works</a>
+            <a href="#about" class="nav-link">Practice</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              id="sfx-toggle-btn"
+              class="icon-btn"
+              title="Mute UI click sounds"
+              aria-label="Mute UI click sounds"
+              aria-pressed="true"
+              data-sfx-toggle="true"
+              style="color: var(--accent-mint)"
+            ></button>
+
+            <button
+              type="button"
+              id="motion-toggle-btn"
+              class="icon-btn"
+              title="Pause ambient canvas motion"
+              aria-label="Pause ambient canvas motion"
+              aria-pressed="true"
+              style="color: var(--accent-mint)"
+            ></button>
+
+            <button
+              type="button"
+              id="header-inquire-btn"
+              class="btn btn-secondary btn-sm header-inquire-btn"
+            >
+              <span class="btn-icon-slot" data-icon="mail"></span>
+              <span class="header-inquire-label">Inquire</span>
+            </button>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="icon-btn mobile-menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            ></button>
+          </div>
+        </div>
+
+        <nav
+          id="mobile-nav-panel"
+          class="mobile-nav-panel"
+          aria-label="Mobile navigation"
+          hidden
+        >
+          <div class="container mobile-nav-links">
+            <a href="#work" class="mobile-nav-link">Selected Works</a>
+            <a href="#about" class="mobile-nav-link">Practice &amp; Skillsets</a>
+            <a href="#contact" class="mobile-nav-link">Contact &amp; Channels</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Hero Section -->
+        <section id="top" class="hero-section">
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <div class="container hero-content">
+            <div class="reveal" data-delay="0">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-availability">Open for Commissions · Q1–Q2</span>
+              </div>
+            </div>
+
+            <div class="reveal" data-delay="80">
+              <h1 class="hero-title">
+                Sound, code &amp;
+                <span class="hero-title-accent">nocturnal motion</span> built to
+                be touched.
+              </h1>
+            </div>
+
+            <div class="reveal" data-delay="160">
+              <p id="hero-tagline" class="hero-lead">
+                Motion graphics, digital artworks, and edits crafted with Adobe After Effects, Photoshop, Premiere, and Blender.
+              </p>
+            </div>
+
+            <div class="reveal" data-delay="240">
+              <div class="hero-cta-row">
+                <a href="#work" class="btn btn-primary">
+                  <span>Explore Works</span>
+                  <span class="btn-icon-slot" data-icon="arrow-down-right"></span>
+                </a>
+
+                <button type="button" id="hero-watch-btn" class="btn btn-secondary">
+                  <span class="btn-icon-slot" data-icon="play"></span>
+                  <span>Watch Featured Edit</span>
+                </button>
+
+                <button type="button" id="hero-contact-btn" class="btn btn-ghost">
+                  <span class="btn-icon-slot" data-icon="mail"></span>
+                  <span>Start a Project</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="reveal" data-delay="320">
+              <div class="hero-meta-strip">
+                <div class="hero-meta-item">
+                  <strong>Focus:</strong> Motion Graphics · Edits · 3D · Digital Art
+                </div>
+                <div class="hero-meta-item">
+                  <strong>Software:</strong> After Effects · Premiere · Photoshop · Blender
+                </div>
+                <div class="hero-meta-item">
+                  <strong>Hint:</strong> Move cursor across backdrop to disturb field
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Works Section -->
+        <section id="work" class="section">
+          <div class="container">
+            <div class="section-header">
+              <div class="reveal">
+                <div>
+                  <div class="section-kicker">Selected Works · 2026</div>
+                  <h2 class="section-title">Motion &amp; Visual Showcase</h2>
+                </div>
+              </div>
+              <div class="reveal" data-delay="90">
+                <p class="section-subtitle">
+                  Click any showcase card to launch the Studio Player and view
+                  production details.
+                </p>
+              </div>
+            </div>
+
+            <div id="archive-controls-wrap" class="reveal" data-delay="120" hidden>
+              <div class="archive-controls">
+                <div
+                  id="filter-pills"
+                  class="filter-pills"
+                  role="tablist"
+                  aria-label="Filter works by medium"
+                ></div>
+
+                <div class="search-box">
+                  <span class="search-icon" aria-hidden="true" data-icon="search"></span>
+                  <input
+                    id="work-search-input"
+                    type="search"
+                    class="search-input"
+                    placeholder="Search titles, tools, tags..."
+                    aria-label="Search portfolio works"
+                  />
+                  <button
+                    type="button"
+                    id="search-clear-btn"
+                    aria-label="Clear search"
+                    class="search-kbd"
+                    style="cursor: pointer; display: none"
+                  ></button>
+                  <span id="search-kbd-hint" class="search-kbd" aria-hidden="true">/</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="work-grid" class="work-grid"></div>
+            <div id="work-empty-state" class="empty-state" hidden></div>
+          </div>
+        </section>
+
+        <!-- Practice & About Section -->
+        <section
+          id="about"
+          class="section"
+          style="border-top: 1px solid var(--border-subtle)"
+        >
+          <div class="container">
+            <div class="about-grid">
+              <div>
+                <div class="reveal">
+                  <div class="section-kicker">Practice &amp; Approach</div>
+                  <h2 class="section-title" style="margin-bottom: 1.25rem">
+                    Designing dark spaces that respond to presence.
+                  </h2>
+                </div>
+
+                <div class="reveal" data-delay="50">
+                  <div class="artist-identity">
+                    <img
+                      id="about-logo-img"
+                      src="assets/images/CJLogo.png"
+                      alt="CJ Studio"
+                      class="artist-identity-avatar"
+                    />
+                    <div>
+                      <div id="about-artist-name" class="artist-identity-name">
+                        CJ Studio
+                      </div>
+                      <div id="about-artist-meta" class="artist-identity-meta">
+                        Multimedia Artist · Manila · Working Worldwide
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="about-bio" class="about-bio"></div>
+
+                <div class="reveal" data-delay="240">
+                  <div class="section-kicker" style="margin-bottom: 0.75rem">
+                    Software &amp; Skillsets
+                  </div>
+                  <div id="about-toolkit" class="toolkit-wrap"></div>
+                </div>
+              </div>
+
+              <div class="about-right-stack">
+                <div>
+                  <div class="reveal">
+                    <div class="section-kicker" style="margin-bottom: 0.85rem">
+                      Disciplines &amp; Craft
+                    </div>
+                  </div>
+                  <div id="capabilities-grid" class="capabilities-grid"></div>
+                </div>
+
+                <div class="reveal" data-delay="180">
+                  <div class="section-kicker" style="margin-bottom: 0.75rem">
+                    Channels &amp; Socials
+                  </div>
+                  <div id="about-socials-grid" class="social-links-grid" style="margin-top: 0"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Banner -->
+        <section id="contact" class="section">
+          <div class="container">
+            <div class="reveal">
+              <div class="contact-banner">
+                <div>
+                  <div class="section-kicker">Available for Collaborations</div>
+                  <h2>Let&apos;s build something atmospheric.</h2>
+                  <p>
+                    Commission motion graphics, VFX, 3D animation, custom video edits,
+                    or digital artwork for releases, channels, and creative projects.
+                  </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+                  <button
+                    type="button"
+                    id="banner-contact-btn"
+                    class="btn btn-primary"
+                  >
+                    <span>Open Commission Brief</span>
+                    <span class="btn-icon-slot" data-icon="arrow-up-right"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Studio Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <div class="footer-brand">
+                <span class="brand-badge">
+                  <img
+                    src="assets/images/CJLogo.png"
+                    alt="CJ Studio emblem"
+                    class="brand-logo-img"
+                  />
+                </span>
+                <div>
+                  <div id="footer-brand-name" class="footer-brand-name">CJ Studio</div>
+                  <div id="footer-brand-role" class="footer-brand-role">Multimedia Artist</div>
+                </div>
+              </div>
+
+              <p class="footer-summary">
+                Motion graphics, VFX, 3D animation, digital artworks, and edits
+                crafted with Adobe After Effects, Photoshop, Premiere, and Blender.
+              </p>
+
+              <div class="footer-availability">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="footer-availability-text">Open for Commissions · Q1–Q2</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Navigation</div>
+              <ul id="footer-nav-list" class="footer-nav-list">
+                <li><a href="#top" class="footer-nav-link">Overview</a></li>
+                <li><a href="#work" class="footer-nav-link">Selected Works</a></li>
+                <li><a href="#about" class="footer-nav-link">About &amp; Skillsets</a></li>
+                <li>
+                  <button
+                    type="button"
+                    id="footer-contact-btn"
+                    class="footer-nav-link"
+                  >
+                    Commission a Project
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Social Channels</div>
+              <div id="footer-social-list" class="footer-social-list"></div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div id="footer-copyright">
+              © 2026 CJ Studio — Motion Graphics, VFX, 3D Animation &amp; Artworks.
+            </div>
+            <a href="#top" class="footer-top-link">
+              <span>Back to top</span>
+              <span class="btn-icon-slot" data-icon="arrow-up"></span>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Studio Project Modal -->
+    <div
+      id="media-modal-backdrop"
+      class="overlay-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-project-title"
+      hidden
+    >
+      <div class="studio-modal">
+        <div class="modal-topbar">
+          <div class="modal-meta-head">
+            <span id="modal-id-chip" class="tag-chip">#01</span>
+            <span id="modal-discipline-chip" class="tag-chip">MOTION</span>
+            <span
+              id="modal-format-label"
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                color: var(--text-secondary);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              "
+            ></span>
+          </div>
+
+          <div class="modal-nav-group">
+            <button
+              type="button"
+              id="modal-prev-btn"
+              class="icon-btn"
+              aria-label="Previous work"
+              title="Previous (←)"
+            ></button>
+            <button
+              type="button"
+              id="modal-next-btn"
+              class="icon-btn"
+              aria-label="Next work"
+              title="Next (→)"
+            ></button>
+            <button
+              type="button"
+              id="modal-close-btn"
+              class="icon-btn"
+              aria-label="Close modal"
+              title="Close (Esc)"
+            ></button>
+          </div>
+        </div>
+
+        <div class="modal-scroll-body">
+          <div id="modal-stage-area" class="modal-stage-area"></div>
+
+          <div class="modal-details-grid">
+            <div>
+              <h2 id="modal-project-title" class="modal-title"></h2>
+              <p id="modal-project-subtitle" class="modal-subtitle"></p>
+              <p id="modal-project-description" class="modal-copy"></p>
+              <p
+                id="modal-project-notes"
+                class="modal-copy"
+                style="color: var(--text-muted); font-size: 0.88rem"
+              ></p>
+              <div id="modal-tags" class="card-tags"></div>
+            </div>
+
+            <aside class="spec-list" aria-label="Project specifications">
+              <div class="spec-row">
+                <span class="spec-label">Role</span>
+                <span id="modal-spec-role" class="spec-value"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Client / Context</span>
+                <span id="modal-spec-client" class="spec-value"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Year</span>
+                <span id="modal-spec-year" class="spec-value"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Stack &amp; Medium</span>
+                <span id="modal-spec-tools" class="spec-value"></span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Contact / Commission Slide-Over Drawer -->
+    <div
+      id="drawer-backdrop"
+      class="drawer-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="contact-drawer-title"
+    >
+      <div class="contact-drawer">
+        <div class="drawer-head">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 0.2rem">
+              Commission &amp; Collaboration
+            </div>
+            <h2 id="contact-drawer-title" style="font-size: 1.35rem">
+              Start a Project
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="drawer-close-btn"
+            class="icon-btn"
+            aria-label="Close contact drawer"
+          ></button>
+        </div>
+
+        <div id="drawer-email-box" class="drawer-email-box" hidden>
+          <div>
+            <div class="spec-label">Direct Studio Email</div>
+            <div
+              id="drawer-email-text"
+              style="font-family: var(--font-mono); font-size: 0.86rem"
+            ></div>
+          </div>
+          <button type="button" id="drawer-copy-email-btn" class="btn btn-secondary btn-sm"></button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.45rem">
+          <div id="drawer-channels-label" class="spec-label">
+            Direct DM Channels · Fastest Reply
+          </div>
+          <div
+            id="drawer-social-chips"
+            style="display: flex; flex-wrap: wrap; gap: 0.45rem"
+          ></div>
+        </div>
+
+        <div id="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span class="btn-icon-slot" data-icon="check-circle" style="color: var(--accent-mint)"></span>
+      <span id="toast-message"></span>
+    </div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/sfx.js"></script>
+    <script defer src="js/hero-canvas.js"></script>
+    <script defer src="js/video-player.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
